@@ -1,0 +1,16 @@
+# Pinned from the working .venv (Python 3.12). cv2 comes in via easyocr (opencv-python-headless).
+Flask==3.1.0
+Werkzeug==3.1.3
+Flask-Login==0.6.3
+Flask-Session==0.8.0
+Flask-SQLAlchemy==3.1.1
+Flask-Bcrypt==1.0.1
+SQLAlchemy==2.0.37
+pyodbc==5.2.0
+python-dotenv==1.2.1
+PyMuPDF==1.25.2
+pillow==11.1.0
+easyocr==1.7.2
+openai==2.17.0
+watchdog==6.0.0
+pandas==2.2.3

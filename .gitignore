@@ -7,14 +7,23 @@ __pycache__/
 **/.env
 app/config/db.properties
 
-# Runtime data
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Runtime data (server-side sessions contain user emails and IDs)
 flask_session/
+flask_sessions/
 **/flask_session/
+**/flask_sessions/
 *.log
 
 # User-uploaded receipts and images generated from them
-app/static/uploads/
-app/static/images/*.pdf_image.jpg
+**/static/uploads/
+**/static/images/*.pdf_image.jpg
+**/static/images/*_[0-9]*_image.jpg
+**/static/images/abc_image.jpg
 
 # IDE / tools
 .idea/
@@ -22,4 +31,9 @@ app/static/images/*.pdf_image.jpg
 .claude/
 
 # Parsed receipt JSON written by groceries.py (data lives in the DB)
-static/json/
+**/static/json/
+
+# Test / coverage output
+.pytest_cache/
+.coverage
+htmlcov/
