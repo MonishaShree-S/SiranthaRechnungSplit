@@ -7,9 +7,19 @@ import mimetypes
 
 load_dotenv()
 
-print("OPENAI_API_KEY found:", bool(os.getenv("OPENAI_API_KEY")))
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-#client = OpenAI()
+_client = None
+
+
+def _get_client() -> OpenAI:
+    """Create the OpenAI client on first use, so importing this module
+    (and the app) works without OPENAI_API_KEY; only image parsing needs it."""
+    global _client
+    if _client is None:
+        api_key = os.getenv("OPENAI_API_KEY")
+        if not api_key:
+            raise RuntimeError("OPENAI_API_KEY is not set; image receipt parsing is unavailable.")
+        _client = OpenAI(api_key=api_key)
+    return _client
 
 RECEIPT_SCHEMA_PROMPT = """
 You are extracting a shopping receipt/bill from an image.
@@ -53,7 +63,7 @@ def parse_receipt_image_to_json(image_path: str) -> dict:
     # IMPORTANT: base64 must be provided as a DATA URL in image_url
     data_url = f"data:{mime};base64,{b64}"
 
-    resp = client.responses.create(
+    resp = _get_client().responses.create(
         model="gpt-4.1-mini",  # or another vision-capable model
         input=[{
             "role": "user",
